@@ -1,0 +1,1 @@
+Aquí hablamos sobre los patrones de entrada y salida
