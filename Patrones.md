@@ -5,7 +5,7 @@ Reconoce y produce directamente, sin tener en cuenta mayúsculas y minúsculas, 
 
 |Patrón|Reconoce|Produce|
 |---|---|---|
-|`texto aquí`|<ul><li>`texto aquí`</li><li>`TEXTO Aquí`</li><ul>|`texto aquí`|
+|`texto aquí`|`texto aquí`<br>`TEXTO Aquí`|`texto aquí`|
 
 #### Texto omisible
 Reconoce y produce una cadena de texto, así como su ausencia. Se escribe entre corchetes `[]`.
