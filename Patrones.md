@@ -29,7 +29,7 @@ Reconoce y produce una de varias cadenas de texto. Se escribe entre paréntesis 
 |Patrón|Reconoce / Produce|
 |---|---|
 |`texto (aquí\|allí)`|· `texto aquí`<br>· `texto allí`|
-|`Me (agrada\|gusta\|e(ncanta\|mociona)) tu compañía`|-`Me agrada tu compañía`<br>-`Me gusta tu compañía`<br>-`Me encanta tu compañía`<br>-`Me emociona tu compañía`<br>|
+|`Me (agrada\|gusta\|e(ncanta\|mociona)) tu compañía`|·`Me agrada tu compañía`<br>·`Me gusta tu compañía`<br>·`Me encanta tu compañía`<br>·`Me emociona tu compañía`<br>|
 ### Variable
 Reconoce y produce el contenido de una variable del programa. Se escribe el identificador de la variable precedido por `$`.
 
@@ -57,8 +57,8 @@ La diferencia entre usar `>` y `>.` es la longitud que la variable escoge. Con `
 
 |Patrón|Reconoce|Asigna|
 |---|---|---|
-|`>p1 >p2 >p3`|`uno dos tres cuatro`|- `p1`=`uno dos`<br>- `p2`=`tres`<br>- `p3`=`cuatro`|
-|`>.p1 >p2 >p3`|`uno dos tres cuatro`|- `p1`=`uno`<br>- `p2`=`dos tres`<br>- `p3`=`cuatro`|
+|`>p1 >p2 >p3`|`uno dos tres cuatro`|· `p1`=`uno dos`<br>· `p2`=`tres`<br>· `p3`=`cuatro`|
+|`>.p1 >p2 >p3`|`uno dos tres cuatro`|· `p1`=`uno`<br>· `p2`=`dos tres`<br>· `p3`=`cuatro`|
 
 ### Script
 Reconoce y produce el resultado de evaluar una _expresión_. También sirven para modificar el estado de las variables. Se escriben entre llaves `{}`.
