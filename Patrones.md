@@ -60,9 +60,5 @@ La diferencia entre usar `>` y `>.` es la longitud que la variable escoge. Con `
 |`>.p1 >p2 >p3`|`uno dos tres cuatro`|- `p1`=`uno`<br>- `p2`=`dos tres`<br>- `p3`=`cuatro`|
 
 ### Script
-Reconoce y produce el resultado de evaluar una _expresión_. Se escribe dicha _expresión_ entre llaves `{}`.
-`{3 + 2}` reconoce y produce `5`.
-
-Los patrones pueden combinarse entre sí, por ejemplo:
-- `Hola, (amigo[ mío]|$nombre), qué tal[ estás[ (hoy|este día)]][?]`
-- `Qué (tiempo|clima) hará en >lugar (dentro de|en) >num días[?]`
+Reconoce y produce el resultado de evaluar una _expresión_. Se escriben entre llaves `{}`.
+Las _expresiones_ se explican con detalle [aquí](expresiones). 
