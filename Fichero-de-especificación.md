@@ -54,6 +54,15 @@ Aunque el patrón coincida y la condición se cumpla, estas respuestas no se con
 Estas respuestas sólo se contemplan cuando, en la lista de respuestas actual, no se ha considerado ninguna válida. Funcionan igual que las descritas anteriormente, pero omitiendo el reconocimiento de un patrón de entrada, limitándose a comprobar una condición.
 
 ### Ámbito de las variables y cambios en el estado
+Las variables dinámicas y las asignaciones dentro de las expresiones sirven para cambiar el contenido de las variables. Sin embargo, estos cambios se consideran temporales hasta que la respuesta no se evalúa como válida. E incluso en este caso, no serán efectivos hasta que no se hayan evaluado todas las respuestas. De esta forma, nos aseguramos de que todas las respuestas dentro de una lista se evalúan con el mismo estado.
+En el caso de las respuestas recursivas, los cambios de la "respuesta padre" sí que se conservan, pero no los cambios efectuados dentro de las mismas.
+La prioridad con la que se aplican los cambios sobre una misma variable será:
+- En una lista se queda el cambio hecho más recientemente.
+- En el caso recursivo, se queda el cambio hecho por las respuestas hijas.
+
+**Ejemplo**
+```JSON
+```
 
 #### Ejemplo
 Fichero de especificación
