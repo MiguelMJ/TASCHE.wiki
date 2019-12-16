@@ -4,7 +4,6 @@ TASCHE carga las respuestas de un fichero JSON. Cada vez que recibe una entrada 
 - [Respuesta simple](#Respuesta-simple)
 - [Respuesta recursiva](#Resupesta-recursiva)
 - [Respuestas por defecto](#Respuestas-por-defecto)
-- [Tiempo de vida y consistencia de las variables](#Tiempo-de-vida-y-consistencia-de-las-variables)
 
 ### Estructura base
 El fichero JSON debe tener la siguiente estructura:
