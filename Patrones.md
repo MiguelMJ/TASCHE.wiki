@@ -1,8 +1,9 @@
 Los patrones TASCHE sirven tanto para reconocer cadenas de texto como para generarlas.
-####- Contenidos
+
+#### Contenidos
 - [Patrón simple](#patrón-simple)
 - [Patrón omisible](#patrón-omisible)
-- [Patrón multiple](#patrón-multiple)
+- [Patrón múltiple](#patrón-múltiple)
 - [Variable](#variable)
 - [Variable dinámica](#variable-dinámica)
 - [Script](#script)
@@ -22,7 +23,7 @@ Reconoce y produce una cadena de texto, así como su ausencia. Se escribe entre 
 |`texto[ aquí]`|· `texto aquí`<br>· `texto`|
 |`Había un perro[ marrón[ y grande]]`|· `Había un perro`<br>·`Había un perro marrón`<br>·`Había un perro marrón y grande`|
 
-### Patroń múltiple
+### Patrón múltiple
 Reconoce y produce una de varias cadenas de texto. Se escribe entre paréntesis `()` separando las opciones con barras verticales `|`.
 
 |Patrón|Reconoce / Produce|
@@ -60,5 +61,10 @@ La diferencia entre usar `>` y `>.` es la longitud que la variable escoge. Con `
 |`>.p1 >p2 >p3`|`uno dos tres cuatro`|- `p1`=`uno`<br>- `p2`=`dos tres`<br>- `p3`=`cuatro`|
 
 ### Script
-Reconoce y produce el resultado de evaluar una _expresión_. Se escriben entre llaves `{}`.
+Reconoce y produce el resultado de evaluar una _expresión_. También sirven para modificar el estado de las variables. Se escriben entre llaves `{}`.
 Las _expresiones_ se explican con detalle [aquí](expresiones). 
+
+|Patrón|Produce/Reconoce|Asigna
+|---|---|---|
+|`{3 + 2}`|`5`| - |
+|`{@edad=30}`|` `|`edad`=`30`|
