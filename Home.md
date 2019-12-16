@@ -4,6 +4,7 @@ Para usar TASCHE, las páginas de esta wiki deberían leerse en este orden:
 1. [Patrones](Patrones)
 2. [Expresiones](Expresiones)
 3. [Fichero de especificación](Fichero-de-especificación)
+3. [Avanzado](Avanzado)
 
 ### Compilar TASCHE
 TASCHE no tiene dependencias externas. Los scripts necesarios para la compilación en Windows y en Linux están incluidos en la raíz del proyecto. 
