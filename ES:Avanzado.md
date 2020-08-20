@@ -50,14 +50,15 @@ _example2.json_
 - En la lista de esta respuesta recursiva ninguna respuesta tiene patrón de entrada, y todas tiene una condición constante de valor verdadero, por lo que todas se evaluarán directamente.
     - La primera es una respuesta por defecto que sólo muestra `var`.
     - La segunda es una recursiva. En la condición, la variable se igual a `bark bark`. Las asignaciones en las expresiones de las condiciones no son una buena práctica, pero aquí ilustrarán el ámbito de las variables.
-        - En esta lista, la primera primera reconoce cualquier entrada y además tiene una condición verdadera constante. Sin embargo, también es recursiva, y su única respuesta hija no se evalúa nunca válida (la condición es falsa constante), así que la padre tampoco se considera válida.
+        - En esta lista, la primera reconoce cualquier entrada y además tiene una condición verdadera constante. Sin embargo, también es recursiva, y su única respuesta hija no se evalúa nunca válida (la condición es falsa constante), así que la padre tampoco se considera válida.
         - Gracias a esto, siempre se evalúan R2.1, R2.2 y R2.3, que son las respuestas por defecto.
         - En estas respuestas vemos cómo el valor de `var` es el mismo que en el padre, a no ser que se modifique expresamente, como en R2.2. Además, esta modificación no afecta al valor de la siguiente.
         - En R2.2, se incrementa la variable `X`, que por defecto tiene valor nulo.
-    - En la tercera, se imprime de nuevo por pantalla `var`, que sigue teniendo el valor original, y `X`. Ésta última, en la primera llamada tendrá un valor nulo, a pesar de haberse incrementado en la respuesta anterior. En cambio, cuando vuelva a llamarse, ya tendrá su valor incrementado, porque todos los cambios de la iteración anterior se hacen efectivos.
+    - In the third one, 'var', which still has the original value, and 'X' are printed again on the screen. The latterwill have a zero value in the first call, despite having increased in the previous answer. However, when it is called again, it will already have its value increased, because all the changes of the previous iteration take effect.
 
-Inicialmente todas las variables son nulas (`init` es una expresión vacía)
-_Primera entrada del usuario_
+Initially all variables have a zero value. (`init` is an empty expression).
+_First user input_
+
 ```
 >test
 R1: test
@@ -68,13 +69,15 @@ R3: test
 X=
 ```
 
-Después de esta primera entrada, las variables tienen los siguientes valores:
+After this first input, the values of the variables will be:
 
-|Variable|Contenido|
+|Variable|Content|
 |---|---|
 |`var`|`meow meow`|
 |`X`|`1`|
 |`oldvar`|`test`|
+
+_Second user input_
 
 ```
 >otro test
@@ -86,9 +89,9 @@ R3: otro test
 X=1
 ```
 
-Después de la segunda entrada, las variables tienen los siguientes valores:
+After the second input, the values of the variables are:
 
-|Variable|Contenido|
+|Variable|Content|
 |---|---|
 |`var`|`meow meow`|
 |`X`|`2`|
