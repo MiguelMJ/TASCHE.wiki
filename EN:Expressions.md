@@ -3,7 +3,7 @@ TASCHE expressions are a minimalist scripting language. They serve to manipulate
 #### Contents
 
 - [Numerical expressions](#Numerical-expressions)
-- [Textual expressions](#Expressions-textual)
+- [Textual expressions](#Textual-expressions)
 - [Numerical comparisons](#Numerical-comparisons)
 - [Text comparisons](#Text-comparisons)
 - [Logical operations](#Logical-operations)
