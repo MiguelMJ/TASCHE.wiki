@@ -1,105 +1,120 @@
-TASCHE carga las respuestas de un fichero JSON. Cada vez que recibe una entrada del usuario, utiliza todas las respuestas posibles, no se detiene en la primera válida que encuentre. A esta entrada del usuario, la llamaremos **pregunta**.
-#### Contenidos
-- [Estructura base](#Estructura-base)
-- [Respuesta simple](#Respuesta-simple)
-- [Respuesta recursiva](#Resupesta-recursiva)
-- [Respuestas por defecto](#Respuestas-por-defecto)
+TASCHE loads the answers from a JSON file. Every time it receives an user entry, it uses all possible responses, not stopping at the first valid one it finds. We will call this user input **question**.
 
-### Estructura base
-El fichero JSON debe tener la siguiente estructura:
+#### Contents
+
+- [Basic structure](#Basic-structure)
+- [Simple answer](#Simple-answer)
+- [Recursive response](#Recursive-response)
+- [Default answers](#Default-answers)
+
+### Basic structure
+
+The JSON file must have the following structure:
+
 ```JSON
 {
-"init":"expresión",
-"responses":[     ]
+"init": "expression",
+"responses": [      ]
 }
 ```
-- `init` contiene la expresión que se evalúa al iniciar la aplicación. Aquí deben asignarse todos los valores iniciales.
-- `responses` contiene la lista de respuestas.
 
-### Respuesta simple
+- The `init` contains the expression that is evaluated at the start of the application. All initial values must be assigned here.
+- `responses` contains the list of responses.
+
+### Simple answer
+
 ```JSON
 {
-    "input":"patrón",
-    "condition":"expresión",
-    "output":"patrón"
+    "input": "pattern",
+    "condition": "expression",
+    "output": "pattern"
 }
 ```
-Si el patrón `input` reconoce la pregunta del usuario y la expresión `condition` se evalúa a _verdadero_, entonces el patron `output` produce una salida.  
 
-### Respuesta recursiva
+If the `input` pattern recognizes the user's question and the `condition` expression is evaluated to _true_, then the `output` pattern produces an answer.  
+
+### Recursive response
+
 ```JSON
 {
-    "input":"patrón",
-    "condition":"expresión",
-    "question":"patrón",
-    "responses":[     ]
+    "input": "pattern",
+    "condition": "expression",
+    "question": "pattern",
+    "responses": [      ]
 }
 ```
-Si el patrón `input` reconoce la pregunta del usuario y la expresión `condition` se evalúa a _verdadero_, entonces se busca una respuesta en la lista `responses`, usando la pregunta producida por el patrón `question`. En caso de que éste último atributo no esté especificado, se utiliza la misma pregunta que hasta el momento.
 
-Aunque el patrón coincida y la condición se cumpla, estas respuestas no se consideran válidas si ninguna de las respuestas de `responses` es válida.
+If the `input` pattern recognizes the user's question and the `condition` expression is evaluated to _true_, then an answer is sought from the `response` list, using the question produced by the `question` pattern. If the latter attribute is not specified, the same question is used as before.
 
-### Respuestas por defecto
+Even if the pattern matches and the condition is met, these answers are not considered valid if none of the answers in `responses` is valid.
+
+### Default answers
+
 ```JSON
 {
-    "condition":"expresión",
-    "output":"patrón"
+    "condition": "expression",
+    "output": "pattern"
 },{
-    "condition":"expresión",
-    "question":"patrón",
-    "responses":[     ]
+    "condition": "expression",
+    "question": "pattern",
+    "responses": [      ]
 }
 ```
-Estas respuestas sólo se contemplan cuando, en la lista de respuestas actual, no se ha considerado ninguna válida. Funcionan igual que las descritas anteriormente, pero omitiendo el reconocimiento de un patrón de entrada, limitándose a comprobar una condición.
+
+These answers are only considered when, in the current list of answers, no answer has been considered valid. They work in the same way as those described above, but they omit the recognition of an input pattern, limiting themselves to checking a condition.
 
 
-#### Ejemplo
+#### Example
+
 _example.json_
+
 ```JSON
 {
-"init":"Empezando en {@location  =  ''vestibulo'';@location}\n",
+"init": "Starting at {@location = ''lobby'';@location}\n",
 "responses":[
     {
-        "input":"[¿]d(o|ó)nde estoy[?]",
-        "condition":"1",
-        "output":"Estás en $location"
+        "input": "where am I[?]"
+        "condition": "1",
+        "output": "You're in $location"
     },{
-        "input":"(i|move)r[ a[(l| la)]] >new_dir",
-        "condition":"1",
-        "question":"$new_dir",
-        "responses":[{
-                        "input":"$location",
-                        "condition":"1",
-                        "output":"Ya estás en $location"
+        "input": "(move|go) to [the ]>new_dir",
+        "condition": "1",
+        "question": "$new_dir",
+        "responses": [{
+                        "input": "$location",
+                        "condition": "1",
+                        "output": "You're already in $location"
                     },{
-                        "condition":"1",
-                        "output":"Moviéndose a $new_dir.{@location = @new_dir}"
+                        "condition": "1",
+                        "output": "Moving to $new_dir.{@location = @new_dir}"
                     }]
     },{
-        "input":"(quit|exit|bye|adi(o|ó)s)",
-        "condition":"1",
-        "output":"Exiting{#_TA_RUNNING_ = 0}"
+        "input": "(quit|exit|bye)",
+        "condition": "1",
+        "output": "Exiting{#_TA_RUNNING_ = 0}"
     },{
-        "condition":"1",
-        "output":"No he entendido eso"
+        "condition": "1",
+        "output": "I didn't understand that"
     }]
 }
 ```
-Salida de consola
+
+Console output
+
 ```
-Empezando en vestibulo
->mover al salón
-Moviéndose a salón.
->dónde estoy?
-Estás en salón
->mover al vestibulo
-Moviéndose a vestibulo.
->donde estoy
-Estás en vestibulo
->ir al baño
-Moviéndose a baño.
->donde estoy
-Estás en baño
+Starting in the lobby
+>move to the living room
+Moving to living room.
+>where am i?
+You're in living room.
+>move to the lobby
+Moving in lobby.
+>where am i
+You're in lobby.
+>go to the bathroom
+Moving to bathroom.
+>where am i
+You're in bathroom.
 >exit
 Exiting
 ```
