@@ -40,8 +40,8 @@ Recognizes and produces the content of a program variable. The variable identifi
 
 |Patron| Recognize / Produce|
 |---|---|
-|"Hello, $nombre"| "Hello, Miguel"|
-|We're in $lugar| We're in Spain|
+|`"Hello, $nombre"`| `"Hello, Miguel"` |
+|`We're in $lugar`| `We're in Spain` |
 
 The variable identifiers follow the lexical rules of the variables of the C, C++ or Java family of languages.
 
