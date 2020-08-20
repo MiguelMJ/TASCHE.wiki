@@ -56,10 +56,11 @@ _example2.json_
         - Because of this, R2.1, R2.2 and R2.3, which are the default answers, are always evaluated.
         - In these answers we see how the value of `var` is the same as in the parent, unless it is expressly modified, as in R2.2. This modification doesn't affect the value of the next one.
         - In R2.2, the variable `X`, which by default has a null value, is increased.
-    - En la tercera, se imprime de nuevo por pantalla `var`, que sigue teniendo el valor original, y `X`. Ésta última, en la primera llamada tendrá un valor nulo, a pesar de haberse incrementado en la respuesta anterior. En cambio, cuando vuelva a llamarse, ya tendrá su valor incrementado, porque todos los cambios de la iteración anterior se hacen efectivos.
+    - In the third one, `var', which still has the original value, and 'X' are printed again on the screen. The latterwill have a zero value in the first call, despite having increased in the previous answer. However, when it is called again, it will already have its value increased, because all the changes of the previous iteration take effect.
 
-Inicialmente todas las variables son nulas (`init` es una expresión vacía)
-_Primera entrada del usuario_
+Initially all variables have a zero value. (`init` is an empty expression).
+_First user input_
+
 ```
 >test
 R1: test
@@ -70,15 +71,15 @@ R3: test
 X=
 ```
 
-Después de esta primera entrada, las variables tienen los siguientes valores:
+After this first input, the values of the variables will be:
 
-|Variable|Contenido|
+|Variable|Content|
 |---|---|
 |`var`|`meow meow`|
 |`X`|`1`|
 |`oldvar`|`test`|
 
-_Segunda entrada del usuario_
+_Second user input_
 
 ```
 >otro test
@@ -90,9 +91,9 @@ R3: otro test
 X=1
 ```
 
-Después de la segunda entrada, las variables tienen los siguientes valores:
+After the second input, the values of the variables are:
 
-|Variable|Contenido|
+|Variable|Content|
 |---|---|
 |`var`|`meow meow`|
 |`X`|`2`|
