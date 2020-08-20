@@ -11,6 +11,19 @@ Para usar TASCHE, las páginas de esta wiki deberían leerse en este orden:
 3. [Avanzado](Avanzado)
 
 ### Compilar TASCHE
-TASCHE no tiene dependencias externas. Los scripts necesarios para la compilación en Windows y en Linux están incluidos en la raíz del proyecto. 
-El código fuente de otros proyectos FLOSS está contenido en el directorio [thirdparty](https://github.com/MiguelMJ/TASCHE/tree/master/thirdparty) y sus respectivas licencias se en el fichero [LICENSE](https://github.com/MiguelMJ/TASCHE/blob/master/LICENSE).
-Por lo tanto, lo único necesario para compilar TASCHE es ejecutar `./compile.sh` en Linux o `compile.bat` en Windows desde el directorio raíz del proyecto.
+TASCHE no tiene dependencias externas, pero para compilarlo hace falta disponer de Flex y Bison.
+
+Para compilar el proyecto, make debería bastar:
+
+```
+cd /project/path
+make
+```
+
+### Licencia
+
+### Copyright
+
+:copyright: 2019 Miguel Mejía J
+
+TASCHE está distribuido bajo [la licencia MIT](https://opensource.org/licenses/MIT).
