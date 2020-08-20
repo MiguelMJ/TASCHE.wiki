@@ -73,7 +73,7 @@ _example.json_
 "init": "Starting at {@location = ''lobby'';@location}\n",
 "responses":[
     {
-        "input": "where am I[?]"
+        "input": "where am I[?]",
         "condition": "1",
         "output": "You're in $location"
     },{
