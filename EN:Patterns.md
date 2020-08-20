@@ -27,8 +27,8 @@ Recognizes and produces one of several text strings. It is written in parenthese
 
 |Pattern| Recognizes / Produces|
 |---|---|
-|`text (here|there)` | - `text here`<br>- `text there`|
-|`I (l(ike|ove)|enjoy) your company` | -`I like your company`<br> -`I love your company` <br>-`I enjoy your company`|
+|`text (here\|there)` | - `text here`<br>- `text there`|
+|`I (l(ike\|ove)\|enjoy) your company` | -`I like your company`<br> -`I love your company` <br>-`I enjoy your company`|
 
 ### Variable
 Recognizes and produces the content of a program variable. The variable identifier is written, preceded by `$`.
