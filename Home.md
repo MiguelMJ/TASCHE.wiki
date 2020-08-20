@@ -1,6 +1,10 @@
+Read this wiki in spanish [here :es:](ES:Home)
+
 ### Introducción
+
 TASCHE es una herramienta para especificar aplicaciones basadas en texto que persigue flexibilidad en el reconocimiento de la entrada y en la generación de las respuestas las respuestas.
 Para usar TASCHE, las páginas de esta wiki deberían leerse en este orden:
+
 1. [Patrones](Patrones)
 2. [Expresiones](Expresiones)
 3. [Fichero de especificación](Fichero-de-especificación)
