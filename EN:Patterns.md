@@ -1,70 +1,71 @@
-Los patrones TASCHE sirven tanto para reconocer cadenas de texto como para generarlas.
-
-#### Contenidos
-- [Patrón simple](#patrón-simple)
-- [Patrón omisible](#patrón-omisible)
-- [Patrón múltiple](#patrón-múltiple)
+TASCHE patterns are used both to recognize text strings and to generate them.
+#### Contents
+- [Simple pattern](#simple pattern)
+- [Omissible pattern](#omissible-pattern)
+- [Multiple pattern](#multiple pattern)
 - [Variable](#variable)
-- [Variable dinámica](#variable-dinámica)
+- [Dynamic variable](#dynamic-variable)
 - [Script](#script)
 
-### Patrón simple
-Reconoce una cadena de texto sin tener en cuenta las mayúsculas o minúsculas. Produce el texto tal y cómo está escrito. Se escribe como texto plano.
+### Simple pattern
+Recognizes a text string regardless of upper or lower case. Produces text as it is written. It is written as plain text.
 
-|Patrón|Reconoce|Produce|
+|Pattern|Recognizes|Produces|
 |---|---|---|
-|`texto aquí`|· `texto aquí`<br>· `TEXTO Aquí`|`texto aquí`|
+|`text here`|- `text here`<br>- `TEXT Here`|`text here`|
 
-### Patrón omisible
-Reconoce y produce una cadena de texto, así como su ausencia. Se escribe entre corchetes `[]`.
+### Omissible pattern
+It recognizes and produces a text string, as well as its absence. It is written in square brackets `[ ]`.
 
-|Patrón|Reconoce / Produce|
+|Patron| Recognizes / Produces|
 |---|---|
-|`texto[ aquí]`|· `texto aquí`<br>· `texto`|
-|`Había un perro[ marrón[ y grande]]`|· `Había un perro`<br>·`Había un perro marrón`<br>·`Había un perro marrón y grande`|
+|`text [here]`|- `text here`<br>- `text`|
+|`There was a [big [brown ]] dog` | -`There was a dog`<br> -`There was a big dog`<br> -`There was a big brown dog`<br> |
 
-### Patrón múltiple
-Reconoce y produce una de varias cadenas de texto. Se escribe entre paréntesis `()` separando las opciones con barras verticales `|`.
+### Multiple pattern
+Recognizes and produces one of several text strings. It is written in parentheses `()` separating options with vertical slashes `|`.
 
-|Patrón|Reconoce / Produce|
+|Pattern| Recognizes / Produces|
 |---|---|
-|`texto (aquí\|allí)`|· `texto aquí`<br>· `texto allí`|
-|`Me (agrada\|gusta\|e(ncanta\|mociona)) tu compañía`|·`Me agrada tu compañía`<br>·`Me gusta tu compañía`<br>·`Me encanta tu compañía`<br>·`Me emociona tu compañía`<br>|
+|`text (here|there)` | - `text here`<br>- `text there`|
+|`I (l(ike|ove)|enjoy) your company` | -`I like your company`<br> -`I love your company` <br>-`I enjoy your company`|
+
 ### Variable
-Reconoce y produce el contenido de una variable del programa. Se escribe el identificador de la variable precedido por `$`.
+Recognizes and produces the content of a program variable. The variable identifier is written, preceded by `$`.
 
-|Variable|Contenido|
+|Variable|Content|
 |---|---|
-|`nombre`|`Miguel`|
-|`lugar`|`España`|
+|`Name`|`Miguel`|
+|`Place`|`Spain`|
 
-|Patrón|Reconoce / Produce|
+|Patron| Recognize / Produce|
 |---|---|
-`Hola, $nombre`|`Hola, Miguel`|
-`Estamos en $lugar`|`Estamos en España`|
+|"Hello, $nombre"| "Hello, Miguel"|
+|We're in $lugar| We're in Spain|
 
-Los identificadores de las variables siguen las reglas léxicas de las variables de la familia de lenguajes C, C++ o Java.
+The variable identifiers follow the lexical rules of the variables of the C, C++ or Java family of languages.
 
-### Variable dinámica
-Las variables dinámicas son la primera forma de modificar el contenido de las variables del programa. Para producir una salida, funcionan igual que las variables normales descritas antes, pero para reconocer una entrada del usuario, toman el valor necesario para que el patrón se ajuse a dicha entrada.
-Se escriben como el identificador de la variable, precedida por `>` o `>.`.
+### Dynamic variable
+Dynamic variables are the first way to modify the content of the program variables. To produce an output, they work just like the normal variables described above, but to recognize a user input, they take the value needed for the pattern to fit that input.
+They are written as the variable identifier, preceded by `>` or `>.`.
 
-|Patrón|Reconoce|Asigna|
+|Pattern|Recognizes|Assigns|
 |---|---|---|
-|`Me llamo >nombre`|· `Me llamo Juan`<br>· `Me llamo John Doe`<br>· `Me llamo Bond, James Bond`|· `nombre`=`Juan`<br>· `nombre`=`John Doe`<br>· `nombre`=`Bond, James Bond`|
+|`My name >nombre`|- `My name John`<br>- `My name John Doe`<br>- `My name Bond, James Bond`|- `nombre`=`John`<br>- `nombre`=`John Doe`<br>- `nombre`=`Bond, James Bond`|
 
-La diferencia entre usar `>` y `>.` es la longitud que la variable escoge. Con `>`, se ajustará al patrón más largo posible y con `>.` al más corto. Tienen prioridad para elegir longitud las variables a la izquierda.
+The difference between using `>` and `>.` is the length that the variable chooses. With `>`, it will fit the longest possible pattern and with `>.` the shortest. The variables on the left have priority for choosing length.
 
-|Patrón|Reconoce|Asigna|
+|Pattern| Recognizes|Assigns|
 |---|---|---|
-|`>p1 >p2 >p3`|`uno dos tres cuatro`|· `p1`=`uno dos`<br>· `p2`=`tres`<br>· `p3`=`cuatro`|
-|`>.p1 >p2 >p3`|`uno dos tres cuatro`|· `p1`=`uno`<br>· `p2`=`dos tres`<br>· `p3`=`cuatro`|
+|`>p1 >p2 >p3`|`one two three four`|- `p1`=`one two`<br>- `p2`=`three`<br>- `p3`=`four`|
+|`>.p1 >p2 >p3`|`one two three four`|- `p1`=`one`<br>- `p2`=`two three`<br>- `p3`=`four`|
 
 ### Script
-Reconoce y produce el resultado de evaluar una _expresión_. También sirven para modificar el estado de las variables. Se escriben entre llaves `{}`.
-Las _expresiones_ se explican con detalle [aquí](expresiones). 
+Recognizes and produces the result of evaluating a _expression_. They also serve to modify the state of the variables. They are written between `{}` braces.
+The _expressions_ are explained in detail [here](/MiguelMJ/TASCHE/wiki/EN:Expressions). 
 
-|Patrón|Produce/Reconoce|Asigna
+|Pattern|Produce/Recognize|Assign|
 |---|---|---|
 |`{3 + 2}`|`5`| - |
-|`{@edad=30}`|` `|`edad`=`30`|
+|`{@age=30}`|` `|`age`=`30`|
+

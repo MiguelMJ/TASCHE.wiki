@@ -1,6 +1,6 @@
 Los patrones TASCHE sirven tanto para reconocer cadenas de texto como para generarlas.
 
-#### Contenidos
+#### Contents
 - [Patrón simple](#patrón-simple)
 - [Patrón omisible](#patrón-omisible)
 - [Patrón múltiple](#patrón-múltiple)
@@ -29,7 +29,7 @@ Reconoce y produce una de varias cadenas de texto. Se escribe entre paréntesis 
 |Patrón|Reconoce / Produce|
 |---|---|
 |`texto (aquí\|allí)`|· `texto aquí`<br>· `texto allí`|
-|`Me (agrada\|gusta\|e(ncanta\|mociona)) tu compañía`|·`Me agrada tu compañía`<br>·`Me gusta tu compañía`<br>·`Me encanta tu compañía`<br>·`Me emociona tu compañía`<br>|
+|`Me (agrada|gusta|e(ncanta|mociona)) tu compañía`|·`Me agrada tu compañía`<br>·`Me gusta tu compañía`<br>·`Me encanta tu compañía`<br>·`Me emociona tu compañía`|
 ### Variable
 Reconoce y produce el contenido de una variable del programa. Se escribe el identificador de la variable precedido por `$`.
 
@@ -40,8 +40,8 @@ Reconoce y produce el contenido de una variable del programa. Se escribe el iden
 
 |Patrón|Reconoce / Produce|
 |---|---|
-`Hola, $nombre`|`Hola, Miguel`|
-`Estamos en $lugar`|`Estamos en España`|
+|`Hola, $nombre`|`Hola, Miguel`|
+|`Estamos en $lugar`|`Estamos en España`|
 
 Los identificadores de las variables siguen las reglas léxicas de las variables de la familia de lenguajes C, C++ o Java.
 
@@ -62,9 +62,9 @@ La diferencia entre usar `>` y `>.` es la longitud que la variable escoge. Con `
 
 ### Script
 Reconoce y produce el resultado de evaluar una _expresión_. También sirven para modificar el estado de las variables. Se escriben entre llaves `{}`.
-Las _expresiones_ se explican con detalle [aquí](expresiones). 
+Las _expresiones_ se explican con detalle [aquí](/MiguelMJ/TASCHE/wiki/ES:Expresiones). 
 
-|Patrón|Produce/Reconoce|Asigna
+|Patrón|Produce/Reconoce|Asigna|
 |---|---|---|
 |`{3 + 2}`|`5`| - |
 |`{@edad=30}`|` `|`edad`=`30`|
