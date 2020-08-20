@@ -1,8 +1,8 @@
 TASCHE patterns are used both to recognize text strings and to generate them.
 #### Contents
-- [Simple pattern](#simple pattern)
+- [Simple pattern](#simple-pattern)
 - [Omissible pattern](#omissible-pattern)
-- [Multiple pattern](#multiple pattern)
+- [Multiple pattern](#multiple-pattern)
 - [Variable](#variable)
 - [Dynamic variable](#dynamic-variable)
 - [Script](#script)
